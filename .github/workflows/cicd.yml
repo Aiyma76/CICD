@@ -25,7 +25,7 @@ jobs:
       # Step 3: Check CSS file
       - name: Validate CSS
         run: |
-          test -f style.css
+          test -f styles.css
           echo "CSS file exists!"
       # Step 4: Check JavaScript file
       - name: Validate JavaScript
