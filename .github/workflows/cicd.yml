@@ -1,35 +1,37 @@
-
-name: HTML CSS JS CI/CD
-
+name: Static Website CI
+# Trigger the workflow
 on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
-
+# Jobs to execute
 jobs:
   build:
-    name: Build and Test
+    name: Validate Static Website
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Code
+      # Step 1: Get repository code
+      - name: Checkout Repository
         uses: actions/checkout@v4
-
-      - name: Check HTML File
-        run: test -f index.html
-
-      - name: Check CSS File
-        run: test -f style.css
-
-      - name: Check JavaScript File
-        run: test -f script.js
-
-      - name: Display Project Files
-        run: ls -la
-
-      - name: CI/CD Success Message
-        run: echo "HTML CSS JS project checked successfully!"
+      # Step 2: Check HTML files
+      - name: Validate HTML
+        run: |
+          echo "Checking HTML files..."
+          test -f index.html
+          echo "HTML file exists!"
+      # Step 3: Check CSS file
+      - name: Validate CSS
+        run: |
+          test -f style.css
+          echo "CSS file exists!"
+      # Step 4: Check JavaScript file
+      - name: Validate JavaScript
+        run: |
+          test -f script.js
+          echo "JavaScript file exists!"
+      # Step 5: CI completed
+      - name: CI Success
+        run: echo "Static website validation completed!"
